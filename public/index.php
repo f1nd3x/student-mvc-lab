@@ -1,27 +1,39 @@
 <?php
+require_once __DIR__ . '/../core/Session.php';
 require_once __DIR__ . '/../include/functions.php';
-require_once __DIR__ . '/../app/Controllers/StudentController.php';
+require_once __DIR__ . '/../app/Controllers/AuthController.php';
+require_once __DIR__ . '/../app/Controllers/UserController.php';
 
-$controller = new StudentController();
+$auth = new AuthController();
+$users = new UserController();
 $action = $_GET['action'] ?? 'index';
 
 switch ($action) {
+    case 'register':
+        $auth->register();
+        break;
+    case 'login':
+        $auth->login();
+        break;
+    case 'logout':
+        $auth->logout();
+        break;
+    case 'profile':
+        $auth->profile();
+        break;
     case 'index':
-        $controller->index();
+        $users->index();
         break;
     case 'show':
-        $controller->show();
+        $users->show();
         break;
     case 'create':
-        $controller->create();
+        $users->create();
         break;
     case 'statistics':
-        $controller->statistics();
+        $users->statistics();
         break;
     default:
         http_response_code(404);
         echo 'Страница не найдена';
-    case 'statistics':
-    $controller->statistics();
-    break;
 }
