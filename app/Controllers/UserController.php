@@ -1,18 +1,18 @@
 <?php
-require_once __DIR__ . '/../Models/Student.php';
+require_once __DIR__ . '/../Models/User.php';
 
-class StudentController
+class UserController
 {
     public function index(): void
     {
-        $students = Student::all();
+        $users = user::all();
         require __DIR__ . '/../Views/students/index.php';
     }
 
     public function show(): void
     {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-        $student = $id ? Student::find((int) $id) : null;
+        $user = $id ? User::find((int) $id) : null;
         require __DIR__ . '/../Views/students/show.php';
     }
 
@@ -34,7 +34,7 @@ class StudentController
             }
 
             if (!$errors) {
-                Student::create($name, $email);
+                User::create($name, $email, password_hash('123456', PASSWORD_DEFAULT));
                 header('Location: index.php');
                 exit;
             }
@@ -45,8 +45,8 @@ class StudentController
 
     public function statistics(): void
     {
-        $students = Student::all();
-        $totalStudents = count($students);
-        require __DIR__ . '/../Views/students/statistics.php';
+        $users = User::all();
+        $totalusers = count($users);
+        require __DIR__ . '/../Views/Users/statistics.php';
     }
 }
