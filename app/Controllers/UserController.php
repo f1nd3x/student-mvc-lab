@@ -12,7 +12,7 @@ class UserController
     public function show(): void
     {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-        $user = $id ? User::find((int) $id) : null;
+        $user = $id ? User::findById((int) $id) : null;
         require __DIR__ . '/../Views/students/show.php';
     }
 

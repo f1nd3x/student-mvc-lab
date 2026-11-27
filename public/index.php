@@ -21,6 +21,9 @@ switch ($action) {
     case 'profile':
         $auth->profile();
         break;
+        case 'profile-edit':
+        $auth->editProfile();
+        break;
     case 'index':
         $users->index();
         break;

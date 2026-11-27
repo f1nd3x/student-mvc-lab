@@ -290,4 +290,50 @@ a {
         grid-template-columns: 1fr;
         gap: 4px;
     }
+    .auth-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 440px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group__input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.form-group__input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.button--secondary {
+    background: transparent;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+.button--secondary:hover {
+    background: #f3f4f6;
+}
 }

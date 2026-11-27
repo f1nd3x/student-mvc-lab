@@ -1,19 +1,19 @@
 <?php require __DIR__ . '/../../../include/header.php'; ?>
-<?php if ($student): ?>
-    <article class="student-card">
+<?php if ($user): ?>
+    <article class="user-card">
         <h1 class="page__title">Карточка студента</h1>
-        <dl class="student-card__details">
-            <div class="student-card__row">
-                <dt class="student-card__label">ID</dt>
-                <dd class="student-card__value"><?= (int) $student['id'] ?></dd>
+        <dl class="user-card__details">
+            <div class="user-card__row">
+                <dt class="user-card__label">ID</dt>
+                <dd class="user-card__value"><?= (int) $user['id'] ?></dd>
             </div>
-            <div class="student-card__row">
-                <dt class="student-card__label">Имя</dt>
-                <dd class="student-card__value"><?= e($student['name']) ?></dd>
+            <div class="user-card__row">
+                <dt class="user-card__label">Имя</dt>
+                <dd class="user-card__value"><?= e($user['name']) ?></dd>
             </div>
-            <div class="student-card__row">
-                <dt class="student-card__label">Email</dt>
-                <dd class="student-card__value"><?= e($student['email']) ?></dd>
+            <div class="user-card__row">
+                <dt class="user-card__label">Email</dt>
+                <dd class="user-card__value"><?= e($user['email']) ?></dd>
             </div>
         </dl>
     </article>

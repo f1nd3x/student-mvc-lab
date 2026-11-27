@@ -171,4 +171,64 @@ final class AuthController
         }
         require __DIR__ . '/../Views/auth/profile.php';
     }
+    public function editProfile(): void
+    {
+        require_login();
+        $userId = (int) $_SESSION['user_id'];
+        $user = User::findById($userId);
+
+        $errors = [];
+        $name = (string) ($user['name'] ?? '');
+        $phone = (string) ($user['phone'] ?? '');
+        $city = (string) ($user['city'] ?? '');
+        $birthDate = (string) ($user['birth_date'] ?? '');
+        $aboutMe = (string) ($user['about_me'] ?? '');
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            verify_csrf();
+
+            $name = trim((string) ($_POST['name'] ?? ''));
+            $phone = trim((string) ($_POST['phone'] ?? ''));
+            $city = trim((string) ($_POST['city'] ?? ''));
+            $birthDate = trim((string) ($_POST['birth_date'] ?? ''));
+            $aboutMe = trim((string) ($_POST['about_me'] ?? ''));
+
+            if ($name === '' || strlen($name) > 100) {
+                $errors[] = 'Укажите имя длиной до 100 символов.';
+            }
+            if (strlen($phone) > 30) {
+                $errors[] = 'Слишком длинный телефон.';
+            }
+            if (strlen($city) > 100) {
+                $errors[] = 'Слишком длинный город.';
+            }
+            if (strlen($aboutMe) > 1000) {
+                $errors[] = 'Слишком длинное описание.';
+            }
+            if ($birthDate !== '') {
+                $d = date_create_from_format('Y-m-d', $birthDate);
+                if (!$d || $d->format('Y-m-d') !== $birthDate || $birthDate > date('Y-m-d')) {
+                    $errors[] = 'Укажите корректную дату рождения не из будущего.';
+                }
+            }
+
+            if (!$errors) {
+                User::updateProfile(
+                    $userId,
+                    $name,
+                    $phone !== '' ? $phone : null,
+                    $city !== '' ? $city : null,
+                    $birthDate !== '' ? $birthDate : null,
+                    $aboutMe !== '' ? $aboutMe : null
+                );
+
+                $_SESSION['user_name'] = $name;
+                $_SESSION['flash_success'] = 'Профиль обновлён.';
+                header('Location: index.php?action=profile');
+                exit;
+            }
+        }
+
+        require __DIR__ . '/../Views/auth/profile-edit.php';
+    }
 }
